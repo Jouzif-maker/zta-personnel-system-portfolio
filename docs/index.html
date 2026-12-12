@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Trust Personnel Management System | Amine Ouzif, MSIT Capstone</title>
+<meta name="description" content="MSIT capstone portfolio by Amine Ouzif: a risk-scored Zero Trust login and tamper-evident audit log for HR records, built with FastAPI, SQLite, Redis and Docker, with 59 tests and 98.6% coverage.">
+<meta property="og:title" content="Zero Trust Personnel Management System, MSIT capstone by Amine Ouzif">
+<meta property="og:description" content="Risk-scored access control and tamper-evident auditing for remote HR administration.">
+<meta property="og:image" content="assets/architecture.jpg">
+<style>
+:root{--ink:#14202e;--muted:#4a5868;--line:#d9e0e7;--bg:#f6f8fa;--card:#fff;--accent:#0b6e63;--accent-ink:#fff;--warn:#b13d1c;--max:1080px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem}
+header.site{background:var(--ink);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+nav ul{list-style:none;margin:0;padding:.75rem 0;display:flex;flex-wrap:wrap;gap:1.25rem}
+nav a{color:#dbe6f0;text-decoration:none;font-size:.95rem}
+nav a:hover{color:#fff;text-decoration:underline}
+.hero{padding:3rem 0 3.5rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#9fd8cf;margin:0 0 .5rem}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:0 0 1rem}
+.lead{font-size:1.15rem;color:#dbe6f0;max-width:46rem;margin:0 0 1.75rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.primary{background:#17a392;color:#04201c}
+.btn.ghost{border-color:#9fb3c6;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+main section{padding:3rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 1rem}
+h3{font-size:1.15rem;margin:1.5rem 0 .5rem}
+p{max-width:48rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem}
+.stats strong{display:block;font-size:1.9rem;color:var(--accent);line-height:1.1}
+.stats span{color:var(--muted);font-size:.95rem}
+figure{margin:1.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.75rem}
+figure img{width:100%;height:auto;display:block;border-radius:4px}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+.grid2{display:grid;grid-template-columns:1fr;gap:1.25rem;max-width:900px}
+.grid2 figure{margin:0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.97rem}
+th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+th{background:#eaf0f4}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.tags li{background:#e3f2ef;color:#0a4f47;border-radius:999px;padding:.25rem .75rem;font-size:.9rem}
+pre{background:#0f1923;color:#e6edf3;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.9rem}
+.note{color:var(--muted);font-size:.95rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#deliverables">Deliverables</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#run">Run it</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <p class="eyebrow">MSIT capstone project · University of the People · 2026</p>
+      <h1>Enterprise Zero Trust Personnel Management System</h1>
+      <p class="lead">A personnel (HR) system that trusts no login by default. Every sign-in is risk-scored from four signals before a short-lived token is issued, and every record change is hashed into a tamper-evident chain. Designed, built, tested and documented by <strong>Amine Ouzif</strong>.</p>
+      <div class="btns">
+        <a class="btn primary" href="files/Final-Capstone-Report-Amine-Ouzif.pdf">Read the report (PDF)</a>
+        <!-- Optional: to show the video button, replace PASTE-DEMO-VIDEO-LINK-HERE (two places) with your YouTube or Google Drive link -->
+        <a class="btn ghost video-link" href="PASTE-DEMO-VIDEO-LINK-HERE">Watch the demo video</a>
+        <a class="btn ghost repo-link" href="https://github.com/Jouzif-maker/zta-personnel-system-portfolio">View the source code</a>
+        <a class="btn ghost" href="files/Presentation-Slides-Amine-Ouzif.pdf">Slides (PDF)</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="overview">
+    <div class="wrap">
+      <h2>The problem</h2>
+      <p>Many small and medium-sized organizations reach their HR system through a VPN and a single password, then grant broad rights for the rest of the session. One stolen password is enough to read or change salaries and contracts, and ordinary database logs can be edited by anyone with write access, so the change may never be noticed. Commercial Zero Trust products solve this, but they are priced and staffed for large enterprises.</p>
+      <h2>What I built</h2>
+      <p>A small, open-source system that a two-person IT team could run. It follows the NIST SP 800-207 Zero Trust model: one gateway enforces every decision, a Policy Decision Point scores every login, and an audit engine proves that records have not been altered after the fact.</p>
+      <ul class="stats" aria-label="Headline results">
+        <li><strong>59</strong><span>test cases across unit, integration, system and acceptance levels</span></li>
+        <li><strong>98.6%</strong><span>statement coverage (350 of 355 statements)</span></li>
+        <li><strong>600 / 600</strong><span>injected record changes detected, zero false alarms</span></li>
+        <li><strong>95%</strong><span>of simulated stolen-password logins blocked after threshold tuning</span></li>
+        <li><strong>84 ms</strong><span>median login time, under a 200 ms target</span></li>
+        <li><strong>8 → 0</strong><span>defects found in system testing, all fixed in v1.1.0</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="wrap">
+      <h2>Design</h2>
+      <figure>
+        <img src="assets/architecture.jpg" width="1467" height="825" alt="Architecture diagram. A browser talks to a FastAPI gateway that enforces every request. Behind it sit five modules: the Policy Decision Point, the audit engine, the data layer, a behaviour store and configuration, backed by SQLite, Redis 7 and an environment file, all packaged with Docker Compose.">
+        <figcaption>System architecture: a single Policy Enforcement Point (FastAPI) in front of the Policy Decision Point, audit engine, SQLite and a Redis behaviour store that fails closed.</figcaption>
+      </figure>
+      <div class="grid2">
+        <figure>
+          <img src="assets/risk-score.jpg" width="1467" height="825" loading="lazy" alt="Slide showing the risk formula R = 0.4c + 0.3(1 - d) + 0.2l + 0.1b, a table of the four signals and their weights, an allow example with R = 0.025 and a deny example with R = 0.42, and the Python code of the evaluate_risk function.">
+          <figcaption>Login decision: a transparent four-signal risk score. Access needs a correct password and a score below the threshold.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/user-interface.jpg" width="1467" height="825" loading="lazy" alt="Screenshot of the web interface: a sign-in form with device health and location risk sliders, an access granted message with the risk score, and a table of personnel records each showing part of its SHA-256 hash.">
+          <figcaption>The browser interface: risk-scored sign-in, records with their hashes, one-click integrity check and role-based access.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <h2>Evidence and results</h2>
+      <p>I treated every security claim as something to measure. The most useful finding was that the risk model itself was strong (AUC 0.997) but the original threshold of 0.35 blocked only 36% of stolen-password logins. A ROC sweep over 4,000 synthetic logins showed that 0.20 blocks 95% while refusing 0.75% of genuine users, so version 1.1.0 ships with that default.</p>
+      <div class="grid2">
+        <figure>
+          <img src="assets/threshold-roc.jpg" width="1467" height="825" loading="lazy" alt="Line chart of attacks blocked and genuine users blocked at risk thresholds from 0.10 to 0.40. At 0.35, 35.9% of attacks are blocked; at 0.20, 95.1% of attacks and 0.8% of genuine users are blocked.">
+          <figcaption>Threshold analysis: the weak point was the threshold, not the model.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/test-results.jpg" width="1467" height="825" loading="lazy" alt="Bar chart of pass rate by test level. Version 1.0.0 passed 100% of unit, 65% of integration, 58% of system and 80% of acceptance tests. Version 1.1.0 passed 100% at every level.">
+          <figcaption>System and acceptance tests found eight defects that unit tests missed, including stored XSS. All were fixed with a regression test each.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/performance-integrity.jpg" width="1467" height="825" loading="lazy" alt="Bar chart of 95th percentile latency per endpoint, all under 200 ms, with login the slowest at 186 ms. Side panel: 600 of 600 injected changes detected, 4.6 ms to verify 200 records, 0 errors in 9,960 benchmark requests.">
+          <figcaption>Performance and integrity: every endpoint under 200 ms at p95, and every tampered record caught.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <h2>Deliverables</h2>
+      <table>
+        <caption class="note" style="text-align:left;padding-bottom:.5rem">Everything produced for the capstone, in one place.</caption>
+        <thead><tr><th scope="col">Deliverable</th><th scope="col">What it shows</th><th scope="col">Link</th></tr></thead>
+        <tbody>
+          <tr><td>Final capstone report (73 pages)</td><td>Literature review, design, methodology, full test and measurement results, discussion, maintenance plan</td><td><a href="files/Final-Capstone-Report-Amine-Ouzif.pdf">PDF</a></td></tr>
+          <tr><td>Source code, v1.1.0</td><td>FastAPI app, PDP, audit engine, Docker packaging, CI workflow, 59 tests, benchmark scripts, changelog that maps each defect to its fix</td><td><a class="repo-link" href="https://github.com/Jouzif-maker/zta-personnel-system-portfolio">GitHub repository</a></td></tr>
+          <tr><td>Recorded presentation and live demo</td><td>Slides walkthrough, then the running system: allowed and denied logins, tamper detection, role-based access</td><td><a class="video-link" href="PASTE-DEMO-VIDEO-LINK-HERE">Video</a><span class="video-none" hidden>Shown with the course submission</span></td></tr>
+          <tr><td>Presentation slides</td><td>Problem, architecture, results and future work in 17 slides</td><td><a href="files/Presentation-Slides-Amine-Ouzif.pdf">PDF</a></td></tr>
+          <tr><td>Design documents</td><td>Architecture, UML, ERD and data-flow diagrams (Chapter 3 of the report)</td><td><a href="files/Final-Capstone-Report-Amine-Ouzif.pdf">Report, Ch. 3</a></td></tr>
+          <tr><td>Test plan and maintenance plan</td><td>Test catalogue, defect log, release history and post-deployment risk plan (Chapters 4 and 5, Appendices A to C)</td><td><a href="files/Final-Capstone-Report-Amine-Ouzif.pdf">Report</a></td></tr>
+          <tr><td>Changelog</td><td>Semantic versioning and the eight fixes in v1.1.0</td><td><a class="repo-file" data-path="CHANGELOG.md" href="https://github.com/Jouzif-maker/zta-personnel-system-portfolio/blob/main/CHANGELOG.md">CHANGELOG.md</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills demonstrated</h2>
+      <ul class="tags" aria-label="Technologies">
+        <li>Python 3.12</li><li>FastAPI</li><li>JWT (RFC 7519 / 8725)</li><li>PBKDF2 password hashing</li><li>SHA-256 hash chains</li><li>SQLite</li><li>Redis</li><li>Docker Compose</li><li>GitHub Actions CI</li><li>pytest and coverage</li><li>Playwright</li><li>pip-audit</li><li>ROC analysis</li><li>OWASP Top 10</li><li>NIST SP 800-207</li><li>Git Flow and semantic versioning</li>
+      </ul>
+      <h3>What I did</h3>
+      <ul>
+        <li>Turned a business problem into functional and non-functional requirements and a layered Zero Trust architecture.</li>
+        <li>Implemented the risk engine, token issuing, hash-chained audit engine, REST API and browser interface.</li>
+        <li>Wrote and ran tests at four levels, a latency benchmark, a 4,000-login threshold simulation and a 20-trial tamper experiment.</li>
+        <li>Found and fixed eight defects, including stored cross-site scripting, each on its own branch with a regression test.</li>
+        <li>Planned deployment and maintenance, and addressed privacy (GDPR data minimization) and ethics in the design.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap">
+      <h2>Run it yourself</h2>
+      <p>With Docker installed, the whole system starts in about a minute.</p>
+<pre><code>git clone <span class="repo-clone">https://github.com/Jouzif-maker/zta-personnel-system-portfolio.git</span>
+cd zta-personnel-system-portfolio
+cp .env.example .env        # set ZTA_SECRET_KEY to a random 64-character string
+docker compose up -d --build
+docker compose exec api python -m scripts.seed
+# open http://localhost:8000  (demo login: j_ouzif / Str0ng!Passphrase)</code></pre>
+      <p class="note">This is an academic prototype. Device posture and location are simulated, and accuracy was measured on synthetic data. The report explains these limits and the next steps toward a pilot.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Amine Ouzif · Master of Science in Information Technology, University of the People · <a class="profile-link" href="https://github.com/Jouzif-maker">GitHub profile</a></p>
+  </div>
+</footer>
+<script>
+// Hide the video links until a real video link is added.
+document.querySelectorAll('.video-link').forEach(function (a) {
+  if (a.getAttribute('href').indexOf('PASTE-DEMO') === 0) {
+    a.hidden = true;
+    var n = a.parentNode.querySelector('.video-none'); if (n) n.hidden = false;
+  }
+});
+</script>
+</body>
+</html>

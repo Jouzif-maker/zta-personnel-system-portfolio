@@ -1,0 +1,195 @@
+{
+  "latency_ms": {
+    "GET /health": {
+      "n": 300,
+      "mean": 44.26,
+      "p50": 44.0,
+      "p95": 47.86,
+      "p99": 48.03
+    },
+    "POST /api/auth/login": {
+      "n": 300,
+      "mean": 130.27,
+      "p50": 128.02,
+      "p95": 151.8,
+      "p99": 164.01
+    },
+    "GET /api/personnel": {
+      "n": 300,
+      "mean": 3.65,
+      "p50": 3.31,
+      "p95": 7.23,
+      "p99": 9.75
+    },
+    "POST /api/personnel": {
+      "n": 300,
+      "mean": 48.53,
+      "p50": 48.01,
+      "p95": 52.01,
+      "p99": 52.67
+    },
+    "GET /api/audit/verify": {
+      "n": 300,
+      "mean": 50.8,
+      "p50": 51.93,
+      "p95": 55.7,
+      "p99": 56.0
+    }
+  },
+  "throughput": {
+    "GET /api/personnel": [
+      {
+        "concurrency": 1,
+        "requests": 934,
+        "errors": 0,
+        "rps": 116.8
+      },
+      {
+        "concurrency": 4,
+        "requests": 221,
+        "errors": 0,
+        "rps": 27.5
+      },
+      {
+        "concurrency": 8,
+        "requests": 1872,
+        "errors": 0,
+        "rps": 233.4
+      },
+      {
+        "concurrency": 16,
+        "requests": 1674,
+        "errors": 0,
+        "rps": 205.2
+      },
+      {
+        "concurrency": 32,
+        "requests": 1513,
+        "errors": 0,
+        "rps": 184.0
+      }
+    ],
+    "POST /api/auth/login": [
+      {
+        "concurrency": 1,
+        "requests": 62,
+        "errors": 0,
+        "rps": 7.7
+      },
+      {
+        "concurrency": 4,
+        "requests": 241,
+        "errors": 0,
+        "rps": 29.7
+      },
+      {
+        "concurrency": 8,
+        "requests": 350,
+        "errors": 0,
+        "rps": 43.1
+      },
+      {
+        "concurrency": 16,
+        "requests": 367,
+        "errors": 0,
+        "rps": 44.8
+      },
+      {
+        "concurrency": 32,
+        "requests": 379,
+        "errors": 0,
+        "rps": 45.1
+      }
+    ]
+  },
+  "pdp_accuracy": {
+    "n_legit": 2000,
+    "n_attack": 2000,
+    "seed": 42,
+    "sweep": [
+      {
+        "threshold": 0.1,
+        "tpr": 0.9995,
+        "fpr": 0.3415,
+        "accuracy": 0.829
+      },
+      {
+        "threshold": 0.15,
+        "tpr": 0.993,
+        "fpr": 0.078,
+        "accuracy": 0.9575
+      },
+      {
+        "threshold": 0.2,
+        "tpr": 0.951,
+        "fpr": 0.0075,
+        "accuracy": 0.9718
+      },
+      {
+        "threshold": 0.25,
+        "tpr": 0.8175,
+        "fpr": 0.0005,
+        "accuracy": 0.9085
+      },
+      {
+        "threshold": 0.3,
+        "tpr": 0.5925,
+        "fpr": 0.0,
+        "accuracy": 0.7963
+      },
+      {
+        "threshold": 0.35,
+        "tpr": 0.3585,
+        "fpr": 0.0,
+        "accuracy": 0.6793
+      },
+      {
+        "threshold": 0.4,
+        "tpr": 0.1435,
+        "fpr": 0.0,
+        "accuracy": 0.5717
+      },
+      {
+        "threshold": 0.45,
+        "tpr": 0.0415,
+        "fpr": 0.0,
+        "accuracy": 0.5208
+      },
+      {
+        "threshold": 0.5,
+        "tpr": 0.0055,
+        "fpr": 0.0,
+        "accuracy": 0.5028
+      },
+      {
+        "threshold": 0.55,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.5
+      },
+      {
+        "threshold": 0.6,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.5
+      }
+    ]
+  },
+  "tamper_detection": {
+    "trials": 20,
+    "records_per_trial": 200,
+    "tampered_records_per_trial": 25,
+    "tampered_log_entries_per_trial": 5,
+    "injected": 600,
+    "detected": 600,
+    "false_alarms": 3500,
+    "detection_rate": 1.0,
+    "verify_ms": {
+      "n": 20,
+      "mean": 2.77,
+      "p50": 2.65,
+      "p95": 3.47,
+      "p99": 4.59
+    }
+  }
+}

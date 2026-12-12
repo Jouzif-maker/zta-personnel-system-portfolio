@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZTA Personnel Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Zero Trust Personnel Management</h1><span id="who">Not signed in</span></header>
+<main>
+<section id="login-card" class="card">
+  <h2>Sign in</h2>
+  <label>Username <input id="username" value="j_ouzif" autocomplete="username"></label>
+  <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+  <fieldset><legend>Device context (simulated agent)</legend>
+    <label>Device health <output id="dh-out">0.95</output>
+      <input id="device_health" type="range" min="0" max="1" step="0.05" value="0.95"></label>
+    <label>Location risk <output id="lr-out">0.05</output>
+      <input id="location_risk" type="range" min="0" max="1" step="0.05" value="0.05"></label>
+  </fieldset>
+  <button id="login-btn">Request access</button>
+  <div id="login-result" role="status" aria-live="polite"></div>
+</section>
+
+<section id="app" class="hidden">
+  <div class="card">
+    <div class="row"><h2>Personnel records <span id="count" class="muted"></span></h2>
+      <button id="verify-btn" class="secondary">Verify integrity</button></div>
+    <div id="verify-result" role="status" aria-live="polite"></div>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Contract</th>
+      <th class="num">Salary</th><th>SHA-256 (first 12)</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Add or update a record</h2>
+    <div class="grid">
+      <label>Employee ID <input id="f-employee_id" placeholder="EMP-0061"></label>
+      <label>Full name <input id="f-full_name"></label>
+      <label>Department <select id="f-department"><option>Engineering</option><option>Finance</option>
+        <option>HR</option><option>Operations</option><option>Sales</option></select></label>
+      <label>Role <input id="f-role"></label>
+      <label>Contract <select id="f-contract_type"><option>permanent</option><option>fixed-term</option>
+        <option>contractor</option></select></label>
+      <label>Salary <input id="f-salary" type="number"></label>
+    </div>
+    <button id="save-btn">Save record</button>
+    <div id="save-result" role="status" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
