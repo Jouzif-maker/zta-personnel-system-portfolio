@@ -2,7 +2,7 @@
 
 **Portfolio site:** https://jouzif-maker.github.io/zta-personnel-system-portfolio/  ·  **Final report:** [docs/files/Final-Capstone-Report-Amine-Ouzif.pdf](docs/files/Final-Capstone-Report-Amine-Ouzif.pdf)  ·  **Slides:** [docs/files/Presentation-Slides-Amine-Ouzif.pdf](docs/files/Presentation-Slides-Amine-Ouzif.pdf)
 
-MSIT capstone by Amine Ouzif (University of the People, 2026). A personnel system that risk-scores every login
+MSIT capstone by Joseph Amine Ouzif (University of the People, 2026). A personnel system that risk-scores every login
 before issuing a short-lived JWT, and links every record change into a SHA-256 hash chain so tampering is detected.
 
 | Result | Value |
